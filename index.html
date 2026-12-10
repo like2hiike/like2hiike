@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Like2Hiike — hiking club</title>
+<meta name="description" content="Like2Hiike hiking club: sign up for the next group hike, see photos from past hikes and share your own.">
+<meta property="og:title" content="Like2Hiike — hiking club">
+<meta property="og:description" content="Lace up. It's hike o'clock. Sign up for the next group hike.">
+<meta property="og:image" content="img/logo.png">
+<meta name="theme-color" content="#22695f">
+<link rel="icon" href="img/logo-sm.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="brand" href="#top"><img src="img/logo-sm.png" alt="">Like2Hiike</a>
+    <div class="links"><a href="#signup">Sign up</a><a href="#galleries">Galleries</a><a href="#share">Share photos</a><a href="#about">How it works</a></div>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <div>
+      <h1>Lace up. It's hike o'clock.</h1>
+      <p class="lead">Mountains, mud, chats and (lots of) snacks. All paces welcome — we never leave anyone behind on the hill. Pop your name down for the next one!</p>
+      <a class="btn" href="#signup">Sign me up ⟶</a>
+    </div>
+    <div class="badge">
+      <svg class="rays" id="rays" viewBox="0 0 200 200" aria-hidden="true"></svg>
+      <img src="img/logo.png" alt="Like2Hiike logo: a sun rising over a mountain with two hikers">
+    </div>
+  </div>
+  <svg class="hills" viewBox="0 0 1200 150" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 80C150 20 300 30 450 70S800 10 1000 50 1200 40 1200 40V150H0z" fill="#8cbf5a"/>
+    <path d="M0 110C200 60 380 90 560 100S900 60 1200 95V150H0z" fill="#2e7d4a"/>
+    <path d="M0 135C250 110 500 130 700 125S1000 110 1200 128V150H0z" fill="#22695f"/>
+  </svg>
+</header>
+
+<section class="band next" aria-labelledby="nh">
+  <div class="wrap">
+    <div class="ticket">
+      <div>
+        <span class="kick">Next hike ☀</span>
+        <h2 id="nh">Loading…</h2>
+        <dl id="nhd"></dl>
+        <p class="info" id="ninfo" hidden></p>
+        <div class="tlinks" id="nlinks"></div>
+        <p class="note" id="nsample" hidden style="margin:14px 0 0">Sample details — the host can change these after signing in.</p>
+      </div>
+      <div class="side"><a class="btn" href="#signup">Save my spot</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="signup">
+  <div class="wrap narrow">
+    <h2>Count me in for <span id="sh">the next hike</span></h2>
+    <p class="sub">One form per hiker, please — bringing a mate? Send them the link so they can add their own name. We'll share the meet-up deets closer to the day.</p>
+    <form class="card" id="form" novalidate>
+      <label>Your name<input id="name" autocomplete="name" required maxlength="80" placeholder="e.g. Aoife"></label>
+      <label>Phone or Insta handle <span class="opt">optional — in case plans change (hello, Irish weather)</span><input id="contact" maxlength="80"></label>
+      <label class="chk"><input id="ack" type="checkbox"> I get that hiking has its risks, and I'm in charge of my own fitness and kit.</label>
+      <button class="btn" type="submit" id="go">Let's gooo 🥾</button>
+      <div class="msg" id="msg" role="status"></div>
+    </form>
+  </div>
+</section>
+
+<section class="band gal" id="galleries">
+  <div class="wrap">
+    <h2>Where we've been</h2>
+    <p class="note" id="galnote" style="margin:8px 0 0"></p>
+    <div class="tabs" role="tablist" id="tabs"></div>
+    <div class="ghead"><h3 id="gt"></h3><p id="gm"></p></div>
+    <div class="strip" id="strip" tabindex="0" aria-label="Photos"></div>
+    <div class="arrows"><button id="prev" aria-label="Previous photo">‹</button><button id="next" aria-label="Next photo">›</button></div>
+  </div>
+</section>
+
+<section class="band" id="share">
+  <div class="wrap narrow">
+    <h2>Got snaps? Share 'em!</h2>
+    <p class="sub">Upload your photos from a hike and they'll land straight with the host — the best ones go up in the gallery.</p>
+    <form class="card" id="shareform" novalidate>
+      <label>Which hike?<select id="shike"></select></label>
+      <label>Your name <span class="opt">so we can credit you</span><input id="sname" maxlength="60" autocomplete="name"></label>
+      <div class="drop" id="sdrop" tabindex="0" role="button" aria-label="Choose photos">📸 Tap to choose photos<small>or drag them here · up to 20 at a time</small></div>
+      <input type="file" id="sfiles" accept="image/*" multiple hidden>
+      <div class="picks" id="spicks"></div>
+      <button class="btn" type="submit" id="sgo">Send my photos</button>
+      <div class="msg" id="smsg" role="status"></div>
+    </form>
+  </div>
+</section>
+
+<section class="band about" id="about">
+  <div class="wrap">
+    <h2>How it works</h2>
+    <div class="stk"><div class="n" style="background:var(--org)">1</div><h3>Spot a hike</h3><p>We post every hike here and on Insta — route, distance and where to meet.</p></div>
+    <div class="stk"><div class="n" style="background:var(--teal)">2</div><h3>Pop your name down</h3><p>So we know who's coming and can sort lifts and pace groups.</p></div>
+    <div class="stk"><div class="n" style="background:var(--g2)">3</div><h3>Show up &amp; have the craic</h3><p>Good boots, a rain jacket, water and snacks to share. That's it!</p></div>
+  </div>
+</section>
+
+<footer class="band">
+  <div class="wrap">
+    <div class="who"><img src="img/logo-sm.png" alt=""><div><strong style="font:800 26px 'Barlow Condensed',sans-serif">Like2Hiike</strong><br>Follow along for new hikes and summit selfies.</div></div>
+    <div style="display:grid;gap:10px;justify-items:end">
+      <a class="btn" id="iglink" href="https://www.instagram.com/like2hiike/">@like2hiike on Instagram</a>
+      <a class="hostlogin" href="host.html">Host login</a>
+    </div>
+  </div>
+</footer>
+
+<script type="module" src="js/site.js"></script>
+</body>
+</html>
